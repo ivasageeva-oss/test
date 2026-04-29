@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смотреть видео</title>
+    <style>
+        /* Убираем лишние отступы и делаем черный фон */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            overflow: hidden; 
+            background-color: #000; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Видео растягивается на весь экран */
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Видео заполнит экран без черных полос */
+        }
+
+        /* Стильная кнопка включения звука */
+        #unmuteButton {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            font-size: 18px;
+            font-family: sans-serif;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Само видео -->
+    <!-- autoplay: запуск сразу, muted: без звука (нужно для автозапуска), playsinline: для работы на iPhone -->
+    <video id="myVideo" autoplay muted playsinline loop>
+        <source src="video.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+    </video>
+
+    <!-- Кнопка включения звука -->
+    <button id="unmuteButton">Включить звук 🔊</button>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        const button = document.getElementById('unmuteButton');
+
+        // Обработка нажатия на кнопку
+        button.addEventListener('click', function() {
+            if (video.muted) {
+                video.muted = false;
+                button.innerText = 'Звук включен';
+                // Скрываем кнопку через секунду после включения звука
+                setTimeout(() => {
+                    button.style.display = 'none';
+                }, 1000);
+            }
+        });
+
+        // Попытка запустить видео еще раз, если браузер его притормозил
+        window.addEventListener('load', function() {
+            video.play();
+        });
+    </script>
+
+</body>
+</html>
